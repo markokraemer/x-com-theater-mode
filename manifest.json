@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "X Video Viewer",
+  "version": "0.1.0",
+  "description": "Adds a YouTube-style movie mode to video posts on X.",
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "css": [
+        "src/movie-mode.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

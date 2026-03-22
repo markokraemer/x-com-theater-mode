@@ -1,0 +1,12 @@
+node_modules/
+playwright-report/
+test-results/
+dist/
+.DS_Store
+.opencode
+.kortix/
+theather-mode-xcom.mp4
+x-video-viewer-extension.zip
+TheFuckingProblem.png
+YT-Ref.png
+ref

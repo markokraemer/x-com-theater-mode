@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X post fixture</title>
+    <style>
+      /* Minimal X.com layout clone — just enough to test the extension */
+      * { box-sizing: border-box; margin: 0; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #000; color: #e7e9ea; }
+
+      .shell { display: flex; max-width: 1280px; margin: 0 auto; }
+
+      /* Left nav */
+      header[role="banner"] { width: 275px; flex-shrink: 0; padding: 12px; border-right: 1px solid #2f3336; min-height: 100vh; }
+      header[role="banner"] nav ul { list-style: none; padding: 0; }
+      header[role="banner"] nav ul li { padding: 12px 0; color: #e7e9ea; font-size: 20px; }
+
+      /* Primary column */
+      [data-testid="primaryColumn"] { flex: 1; min-width: 0; max-width: 600px; border-right: 1px solid #2f3336; }
+
+      /* Right sidebar */
+      [data-testid="sidebarColumn"] { width: 350px; flex-shrink: 0; padding: 12px 16px; }
+      .sidebar-section { background: #16181c; border-radius: 16px; padding: 12px 16px; margin-bottom: 16px; }
+      .sidebar-section h2 { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+      .sidebar-section li { list-style: none; padding: 8px 0; color: #71767b; font-size: 15px; }
+
+      /* Post */
+      article[data-testid="tweet"] { padding: 12px 16px; border-bottom: 1px solid #2f3336; }
+      .post-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+      .display-name { font-weight: 700; font-size: 15px; }
+      .handle { color: #71767b; font-size: 15px; }
+      .post-text { font-size: 15px; line-height: 1.4; margin-bottom: 12px; }
+
+      /* Video player — mirrors real X structure */
+      [data-testid="card.wrapper"] { border: 1px solid #2f3336; border-radius: 16px; overflow: hidden; }
+      [data-testid="card.layoutLarge.media"] { position: relative; }
+      [data-testid="videoPlayer"] { position: relative; background: #000; }
+      [data-testid="videoPlayer"] video { display: block; width: 100%; height: 340px; background: #000; }
+
+      /* Action bar */
+      .actions { display: flex; gap: 48px; padding: 8px 0; color: #71767b; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+
+      <!-- Left nav — real X uses header[role=banner] with nav[aria-label=Primary] -->
+      <header role="banner">
+        <nav aria-label="Primary">
+          <ul>
+            <li>Home</li>
+            <li>Explore</li>
+            <li>Notifications</li>
+            <li>Messages</li>
+            <li>Bookmarks</li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- Primary column -->
+      <div data-testid="primaryColumn">
+
+        <!-- Main post with video -->
+        <article data-testid="tweet" data-xvv-post-id="main-post">
+          <div class="post-header">
+            <span class="display-name">SpaceX</span>
+            <span class="handle">@SpaceX</span>
+          </div>
+          <div class="post-text">Announcing TERAFAB: the next step towards becoming a galactic civilization.</div>
+          <div data-testid="card.wrapper">
+            <div data-testid="card.layoutLarge.media">
+              <div data-testid="videoPlayer">
+                <video id="main-video" controls playsinline muted preload="metadata"
+                  src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDE="></video>
+              </div>
+            </div>
+          </div>
+          <div class="actions" role="group">
+            <span>42 replies</span>
+            <span>128 reposts</span>
+            <span>1.2K likes</span>
+            <span>89 bookmarks</span>
+          </div>
+        </article>
+
+        <!-- Text-only reply -->
+        <article data-testid="tweet" data-xvv-post-id="reply-1">
+          <div class="post-header">
+            <span class="display-name">Nikita Bier</span>
+            <span class="handle">@nikitabier</span>
+          </div>
+          <div class="post-text">Holy shit</div>
+        </article>
+
+        <!-- Reply with video — should NOT get the button (only first video post does) -->
+        <article data-testid="tweet" data-xvv-post-id="reply-2">
+          <div class="post-header">
+            <span class="display-name">Peter Xing</span>
+            <span class="handle">@peterxing</span>
+          </div>
+          <div class="post-text">This is insane.</div>
+          <div data-testid="card.wrapper">
+            <div data-testid="card.layoutLarge.media">
+              <div data-testid="videoPlayer">
+                <video controls playsinline muted preload="metadata"
+                  src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDE="></video>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Right sidebar — "Relevant people", trending, footer -->
+      <div data-testid="sidebarColumn">
+        <div class="sidebar-section">
+          <h2>Relevant people</h2>
+          <ul>
+            <li>Elon Musk @elonmusk</li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <h2>What's happening</h2>
+          <ul>
+            <li>Hytale</li>
+            <li>#Bitcoin</li>
+            <li>Nikola Tesla</li>
+            <li>$PENGU</li>
+          </ul>
+        </div>
+        <div class="sidebar-section" style="font-size:13px; color:#71767b;">
+          Terms of Service | Privacy Policy | Cookie Policy | Accessibility | Ads info | &copy; 2026 X Corp.
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>
